@@ -1,4 +1,9 @@
-﻿namespace Dsw2026Ej11.Collections;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Dsw2026Ej11.Domain;
+
+
+namespace Dsw2026Ej11.Collections;
 
 /*
  * Para cada punto crear un método que permita:
@@ -16,4 +21,60 @@
  */
 public class CasoLinq
 {
+    private List<Libro> listaLibros; 
+
+    public CasoLinq()
+    {
+        listaLibros = Libro.CrearLista();
+    }
+
+    public Libro GetPrimero()
+    {
+        return listaLibros.First();
+    }
+    public Libro GetUltimo()
+    {
+        return listaLibros.Last();
+    }  
+    public decimal GetTotalPrecios()
+    {
+        return listaLibros.Sum(l => l.Precio);
+    }
+    public decimal GetPromedioPrecios()
+    {
+        return listaLibros.Average(l => l.Precio);
+    }
+    public List<Libro> GetListById()
+    {
+        return listaLibros.Where(l => l.Id > 15).ToList();
+    }
+    public List<string> GetLibros()
+    {
+        return listaLibros.Select(l =>$"{l.Titulo}-{l.Precio:C}").ToList();
+    }
+    public Libro GetMayorPrecio()
+    {
+        return listaLibros.OrderByDescending(l => l.Precio).First();
+    }
+    public Libro GetMenorPrecio()
+    {
+        return listaLibros.OrderBy(l => l.Precio).First();
+    }
+    public List <Libro> GetMayorPromedio()
+    {
+        decimal promedio = GetPromedioPrecios();
+        return listaLibros.Where(l => l.Precio > promedio).ToList();
+    }
+    public List<Libro> GetLibrosOrdenados()
+    {
+        return listaLibros.OrderByDescending(l => l.Titulo).ToList();
+    }
+
+
+
+
+
+
+
+
 }
