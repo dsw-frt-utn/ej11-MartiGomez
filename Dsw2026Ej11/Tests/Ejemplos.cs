@@ -1,4 +1,8 @@
-﻿namespace Dsw2026Ej11.Tests;
+﻿using Dsw2026Ej11.Domain;
+using Dsw2026Ej11.Collections;
+using System;
+using System.Globalization;
+namespace Dsw2026Ej11.Tests;
 
 
 internal class Ejemplos
@@ -11,7 +15,52 @@ internal class Ejemplos
     //Eliminar el primer elemento de la lista y listar por consola los alumnos
     public static void EjemploList()
     {
+        Console.WriteLine("EJEMPLO CASO LIST");
+        
+        CasoList gestorLista = new CasoList();
 
+        Alumno alumno1 = new Alumno(100,"Ana",8.5);
+        Alumno alumno2 = new Alumno(101, "Juan", 6.0);
+        Alumno alumno3 = new Alumno(102,"Sofia", 9.1);
+
+        gestorLista.AgregarAlumno(alumno1);
+        gestorLista.AgregarAlumno(alumno2);
+        gestorLista.AgregarAlumno(alumno3);
+
+        Console.WriteLine("\n se agregaron 3 alumnos");
+        
+        Console.WriteLine("\nLista actual de alumnos: ");
+        foreach(var alumno in gestorLista.ObtenerLista())
+        {
+            Console.WriteLine($"{alumno}");
+        }
+        Console.WriteLine("\nBuscando a JUAN ");
+        Alumno encontrado = gestorLista.BuscarPorNombre("Juan");
+        if (encontrado != null)
+        {
+            Console.WriteLine($"Encontrado. -> {encontrado}");
+        }
+        Console.WriteLine("\nBuscando a PEDRO");
+        Alumno noEncontrado = gestorLista.BuscarPorNombre("Pedro");
+        if(noEncontrado == null)
+        {
+            Console.WriteLine("\tNo existe");
+        }
+        Console.WriteLine("\nEliminando a ANA");
+        gestorLista.EliminarAlumno(alumno1);
+        Console.WriteLine("Lista actualizada: ");
+        foreach (var alumno in gestorLista.ObtenerLista())
+        {
+            Console.WriteLine($"{alumno}");
+        }
+        Console.WriteLine("\nEliminando primer elemento de la lista (posicion 0)");
+        gestorLista.EliminarPosicion(0);
+
+        Console.WriteLine("Lista final");
+        foreach (var alumno in gestorLista.ObtenerLista())
+        {
+            Console.WriteLine(($"{alumno}"));
+        }
     }
 
     //Agregar 3 alumnos al diccionario
