@@ -4,7 +4,6 @@ using System;
 using System.Globalization;
 namespace Dsw2026Ej11.Tests;
 
-
 internal class Ejemplos
 {
     //Agregar 3 alumnos a la lista
@@ -95,7 +94,7 @@ internal class Ejemplos
             Console.WriteLine($"Alumno encontrado");
         }
 
-        Console.WriteLine("\n Buscando alumno legajo 204");
+        Console.WriteLine("\nBuscando alumno legajo 204");
         Alumno noEncontrado = gestorDiccionario.BuscarPorClave(204);
         if( noEncontrado != null )
         {
@@ -115,6 +114,54 @@ internal class Ejemplos
     //Realizar una llamada a cada método definido en CasoLinq y mostar por consola según corresponda
     public static void EjemploLinq()
     {
+        Console.WriteLine("EJEMPLO CASO DICTIONARY");
 
+        CasoLinq gestorLinq = new CasoLinq();
+
+        Console.WriteLine("\n1.Primer Libro: ");
+        Libro primero = gestorLinq.GetPrimero();
+        Console.WriteLine($"->{primero.Titulo} (Precio: {primero.Precio:C})");
+
+        Console.WriteLine("\n2.Ultimo libro");
+        Libro ultimo = gestorLinq.GetUltimo();
+        Console.WriteLine($"->{ultimo.Titulo} (Precio: {ultimo.Precio:C})");
+
+        Console.WriteLine("\n3.Suma total de los precios:");
+        Console.WriteLine($"->Total: {gestorLinq.GetTotalPrecios():C}");
+
+        Console.WriteLine("\n4.Promedio de precios:");
+        Console.WriteLine($"->Promedio: {gestorLinq.GetPromedioPrecios():C}");
+
+        Console.WriteLine("\n5.Libros con ID mayor a 15");
+        foreach (var libro in gestorLinq.GetListById())
+        {
+            Console.WriteLine($"-> ID {libro.Id}: {libro.Titulo}");
+        }
+
+        Console.WriteLine("\n6. Lista libros en formato moneda:");
+        foreach (var textoLibro in gestorLinq.GetLibros())
+        {
+            Console.WriteLine($"->{textoLibro}");
+        }
+
+        Console.WriteLine("\n7.Libro con el precio mas alto:");
+        Libro masCaro = gestorLinq.GetMayorPrecio();
+        Console.WriteLine($"->{masCaro.Titulo} ({masCaro.Precio:C})");
+
+        Console.WriteLine("\n8.Libro con el preciio mas bajo:");
+        Libro masBarato = gestorLinq.GetMenorPrecio();
+        Console.WriteLine($"->{masBarato.Titulo} ({masBarato.Precio:C})");
+
+        Console.WriteLine("\n9.Libros mas caros que el promedio:");
+        foreach(var libro in gestorLinq.GetMayorPromedio())
+        {
+            Console.WriteLine($"->{libro.Titulo}({libro.Precio:C})");
+        }
+
+        Console.WriteLine("\n10.Libros oredenados de forma descendente:");
+        foreach (var libro in gestorLinq.GetLibrosOrdenados())
+        {
+            Console.WriteLine($"->{libro.Titulo}");
+        }
     }
 }
