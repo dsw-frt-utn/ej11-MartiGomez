@@ -70,7 +70,46 @@ internal class Ejemplos
     //Eliminar un alumno por clave y listar por consola los alumnos
     public static void EjemploDictionary()
     {
+        Console.WriteLine("EJEMPLO CASO DICTIONARY");
 
+        CasoDictionary gestorDiccionario = new CasoDictionary();
+        Console.WriteLine("\nSe agragan 3 alumnos: ");
+        Alumno alumno1 = new Alumno(200, "Julio", 6.5);
+        Alumno alumno2 = new Alumno(201, "Maria", 8.8);
+        Alumno alumno3 = new Alumno(202, "Valentina", 10);
+
+        gestorDiccionario.AgregarAlumno(alumno1);
+        gestorDiccionario.AgregarAlumno(alumno2);
+        gestorDiccionario.AgregarAlumno(alumno3);
+
+        Console.WriteLine("\nLista actual de alumnos");
+        foreach (var elemento in gestorDiccionario.ObtenerDiccionario())
+        {
+            Console.WriteLine($" Legajo{elemento.Key}: {elemento.Value}");
+        }
+       
+        Console.WriteLine("\nBsucando alumno legajo 202");
+        Alumno encontrado = gestorDiccionario.BuscarPorClave(202);
+        if( encontrado != null )
+        {
+            Console.WriteLine($"Alumno encontrado");
+        }
+
+        Console.WriteLine("\n Buscando alumno legajo 204");
+        Alumno noEncontrado = gestorDiccionario.BuscarPorClave(204);
+        if( noEncontrado != null )
+        {
+            Console.WriteLine("Alumno no existente");
+        }
+
+        Console.WriteLine("Eliminar alumno con legajo 201");
+        gestorDiccionario.EliminarAlumnoClave(201);
+        
+        Console.WriteLine("\nDiccionario final: ");
+        foreach (var elemento in gestorDiccionario.ObtenerDiccionario())
+        {
+            Console.WriteLine($" Legajo{elemento.Key}: {elemento.Value}");
+        }
     }
 
     //Realizar una llamada a cada método definido en CasoLinq y mostar por consola según corresponda
